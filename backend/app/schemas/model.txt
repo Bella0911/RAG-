@@ -1,0 +1,28 @@
+在面试 FastAPI 时，Pydantic 绝对是必考题，因为它是 FastAPI 的灵魂基石。
+
+1. 核心考点：Pydantic 在框架中扮演了什么角色？
+
+面试官提问：你的项目中大量使用了 Pydantic（BaseModel），你能说说它到底解决了传统开发中的什么痛点吗？
+
+满分回答思路：
+它主要解决了两个痛点：数据校验和序列化。
+
+数据校验：以前写 Flask 或 Django 时，拿到前端传来的 JSON，我要写一堆 if not data.get('title') 这样的防御性代码。
+而在 FastAPI 中，Pydantic 利用 Python 的类型提示（Type Hints）自动帮我拦截了非法请求，让我的业务代码极其干净。
+
+自动序列化：它能自动把前端传来的 JSON 字符串变成 Python 的对象（点属性 note.title 就能调用），也能在返回响应时，
+把 Python 对象或数据库模型自动转回 JSON 传给前端。
+
+2. 进阶考点：OpenAPI 与接口文档
+
+面试官提问：我看你提到 FastAPI 能自动生成 /docs 接口文档，你知道它是怎么生成的吗？
+
+满分回答思路：FastAPI 底层利用了 OpenAPI 规范。它会扫描我定义的 Pydantic BaseModel。比如我定义了 title: str，
+FastAPI 就会在生成的 JSON Schema 中标记这个字段为 string 且必填。前端开发人员直接看文档就能知道接口需要什么参数，极大降低了沟通成本。
+
+3. 实战考点：PUT 与 PATCH（全量更新与部分更新）
+
+面试官提问：你的 NoteCreate 里标题和内容都是必填的，为什么到了 NoteUpdate 里全部变成 Optional 了？
+
+满分回答思路：这是为了支持部分更新（HTTP 语义中的 PATCH 操作）。在更新笔记时，前端可能只修改了标题，没有修改内容。
+如果还要求必填，前端就得把没修改的内容也传一遍，浪费带宽。用 Optional = None 可以让前端只传被修改的字段，后端判断如果不是 None，再去修改数据库。

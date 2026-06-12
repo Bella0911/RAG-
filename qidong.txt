@@ -1,0 +1,5 @@
+cd D:\project\notebook\LangChain-RAG-FastAPI-Service
+python ./DjangoUserService/manage.py runserver 8001
+uv run uvicorn main:app --reload # backend
+npm run dev
+net start MySQL84
